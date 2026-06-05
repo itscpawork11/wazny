@@ -22,6 +22,7 @@ import androidx.glance.layout.padding
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import androidx.glance.text.FontWeight
+import androidx.compose.ui.unit.sp
 import androidx.glance.unit.ColorProvider
 import com.wazny.app.data.local.database.WaznyDatabase
 import com.wazny.app.util.DateUtils
@@ -60,7 +61,7 @@ fun WaznyWidgetContent(todayTotal: Double, onAddClick: Action) {
             Text(
                 text = "مصاريف النهارده",
                 style = TextStyle(
-                    fontSize = 14,
+                    fontSize = 14.sp,
                     color = ColorProvider(android.graphics.Color.parseColor("#94A3B8"))
                 )
             )
@@ -68,7 +69,7 @@ fun WaznyWidgetContent(todayTotal: Double, onAddClick: Action) {
             Text(
                 text = todayTotal.toArabicNumerals(),
                 style = TextStyle(
-                    fontSize = 24,
+                    fontSize = 24.sp,
                     fontWeight = FontWeight.Bold,
                     color = ColorProvider(android.graphics.Color.WHITE)
                 )

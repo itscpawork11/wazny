@@ -19,16 +19,17 @@ import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.fillMaxWidth
 import androidx.glance.layout.height
 import androidx.glance.layout.padding
+import androidx.glance.layout.weight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import androidx.glance.text.FontWeight
 import androidx.glance.unit.ColorProvider
-import androidx.glance.unit.dp
-import androidx.glance.unit.sp
-import androidx.glance.unit.GlanceDimension
 import com.wazny.app.data.local.database.WaznyDatabase
 import com.wazny.app.util.DateUtils
 import com.wazny.app.util.toArabicNumerals
+
+private fun dp(value: Int) = androidx.glance.unit.Dp(value.toFloat())
+private fun sp(value: Int) = androidx.glance.unit.Sp(value.toFloat())
 
 class QuickAddWidget : GlanceAppWidget() {
 
@@ -56,22 +57,22 @@ fun WaznyWidgetContent(todayTotal: Double, onAddClick: Action) {
         modifier = GlanceModifier
             .fillMaxSize()
             .background(ColorProvider(android.graphics.Color.parseColor("#1A2235")))
-            .cornerRadius(16.dp)
-            .padding(12.dp)
+            .cornerRadius(dp(16))
+            .padding(dp(12))
     ) {
         Column(modifier = GlanceModifier.fillMaxSize()) {
             Text(
                 text = "مصاريف النهارده",
                 style = TextStyle(
-                    fontSize = 11.sp,
+                    fontSize = sp(11),
                     color = ColorProvider(android.graphics.Color.parseColor("#94A3B8"))
                 )
             )
-            Spacer(GlanceModifier.height(4.dp))
+            Spacer(GlanceModifier.height(dp(4)))
             Text(
                 text = todayTotal.toArabicNumerals(),
                 style = TextStyle(
-                    fontSize = 20.sp,
+                    fontSize = sp(20),
                     fontWeight = FontWeight.Bold,
                     color = ColorProvider(android.graphics.Color.WHITE)
                 )

@@ -1,0 +1,28 @@
+package com.wazny.app.data.local.dao
+
+import androidx.room.Dao
+import androidx.room.Delete
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
+import androidx.room.Query
+import androidx.room.Update
+import com.wazny.app.data.local.entity.CardEntity
+import kotlinx.coroutines.flow.Flow
+
+@Dao
+interface CardDao {
+    @Query("SELECT * FROM cards ORDER BY createdAt DESC")
+    fun getAllCards(): Flow<List<CardEntity>>
+
+    @Query("SELECT * FROM cards WHERE id = :cardId")
+    fun getCardById(cardId: Long): Flow<CardEntity?>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertCard(card: CardEntity): Long
+
+    @Update
+    suspend fun updateCard(card: CardEntity)
+
+    @Delete
+    suspend fun deleteCard(card: CardEntity)
+}

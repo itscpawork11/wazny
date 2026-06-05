@@ -69,6 +69,7 @@ dependencies {
 
     implementation(libs.datastore.preferences)
     implementation(libs.biometric)
+    implementation(libs.fragment.ktx)
     implementation(libs.vico.compose)
     implementation(libs.coroutines.android)
     implementation(libs.core.ktx)

@@ -27,7 +27,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.activity.ComponentActivity
+import androidx.fragment.app.FragmentActivity
 import com.wazny.app.presentation.theme.WaznyColors
 import com.wazny.app.util.BiometricUtils
 
@@ -38,7 +38,7 @@ fun BiometricScreen(onAuthenticated: () -> Unit) {
     LaunchedEffect(Unit) {
         if (BiometricUtils.canAuthenticate(context)) {
             BiometricUtils.authenticate(
-                activity = context as ComponentActivity,
+                activity = context as FragmentActivity,
                 title = "وازني",
                 subtitle = "استخدم بصمتك للدخول",
                 onSuccess = onAuthenticated,
@@ -89,7 +89,7 @@ fun BiometricScreen(onAuthenticated: () -> Unit) {
             Button(
                 onClick = {
                     BiometricUtils.authenticate(
-                        activity = context as ComponentActivity,
+                        activity = context as FragmentActivity,
                         title = "وازني",
                         subtitle = "استخدم بصمتك للدخول",
                         onSuccess = onAuthenticated,

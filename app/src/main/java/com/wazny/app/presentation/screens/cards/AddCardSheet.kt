@@ -99,7 +99,7 @@ fun AddCardSheet(
             onExpandedChange = { typeExpanded = !typeExpanded }
         ) {
             OutlinedTextField(
-                value = selectedType.name,
+                value = selectedType.displayNameAr,
                 onValueChange = {},
                 readOnly = true,
                 label = { Text("نوع البطاقة") },
@@ -114,7 +114,7 @@ fun AddCardSheet(
             ) {
                 CardType.entries.forEach { type ->
                     DropdownMenuItem(
-                        text = { Text(type.name) },
+                        text = { Text(type.displayNameAr) },
                         onClick = {
                             selectedType = type
                             typeExpanded = false

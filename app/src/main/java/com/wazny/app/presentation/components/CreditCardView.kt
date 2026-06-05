@@ -25,7 +25,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.wazny.app.domain.model.Card
-import com.wazny.app.domain.model.CardType
 import com.wazny.app.util.toArabicNumerals
 import androidx.compose.foundation.Canvas
 
@@ -70,16 +69,20 @@ fun CreditCardView(card: Card, modifier: Modifier = Modifier) {
                     color = Color.White,
                     fontWeight = FontWeight.Bold
                 )
-                Text(
-                    when (card.cardType) {
-                        CardType.VISA -> "VISA"
-                        CardType.MASTERCARD -> "MC"
-                        CardType.MEEZA -> "ميزة"
-                        else -> "💳"
-                    },
-                    color = Color.White,
-                    fontWeight = FontWeight.Bold
-                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box(
+                        modifier = Modifier
+                            .size(10.dp)
+                            .clip(androidx.compose.foundation.shape.CircleShape)
+                            .background(Color(card.cardType.brandColor))
+                    )
+                    Spacer(Modifier.width(6.dp))
+                    Text(
+                        card.cardType.displayNameAr,
+                        color = Color.White,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
             }
             Column {
                 Text(

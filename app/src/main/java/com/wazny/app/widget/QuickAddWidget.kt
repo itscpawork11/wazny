@@ -21,10 +21,11 @@ import androidx.glance.layout.height
 import androidx.glance.layout.padding
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
-import androidx.glance.text.fontWeight
+import androidx.glance.text.FontWeight
 import androidx.glance.unit.ColorProvider
 import androidx.glance.unit.dp
 import androidx.glance.unit.sp
+import androidx.glance.unit.GlanceDimension
 import com.wazny.app.data.local.database.WaznyDatabase
 import com.wazny.app.util.DateUtils
 import com.wazny.app.util.toArabicNumerals

@@ -38,7 +38,7 @@ import com.wazny.app.presentation.theme.WaznyColors
 import com.wazny.app.util.toColor
 import com.wazny.app.util.toArabicNumerals
 import com.wazny.app.util.toIcon
-import com.wazny.app.util.formatDateArabic
+import com.wazny.app.util.DateUtils
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -113,7 +113,7 @@ fun TransactionItem(
                     )
                     Spacer(Modifier.height(2.dp))
                     Text(
-                        text = formatDateArabic(transaction.date),
+                        text = DateUtils.formatDateArabic(transaction.date),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

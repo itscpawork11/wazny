@@ -38,11 +38,13 @@ class TransactionsViewModel @Inject constructor(
         _searchQuery,
         _selectedCategory,
         _typeFilter
-    ) { all, query, category, type ->
+    ) { all, query, catFilter, typeFilter ->
         all.filter { t ->
-            (query.isEmpty() || t.note.contains(query, ignoreCase = true) || t.category.nameAr.contains(query))
-        }.filter { category == null || t.category == category }
-        .filter { type == null || t.type == type }
+            val matchesSearch = query.isEmpty() || t.note.contains(query, ignoreCase = true) || t.category.nameAr.contains(query)
+            val matchesCategory = catFilter == null || t.category == catFilter
+            val matchesType = typeFilter == null || t.type == typeFilter
+            matchesSearch && matchesCategory && matchesType
+        }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
     fun setSearchQuery(query: String) { _searchQuery.value = query }

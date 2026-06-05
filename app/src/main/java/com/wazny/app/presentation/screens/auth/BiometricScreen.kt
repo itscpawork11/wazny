@@ -1,7 +1,5 @@
 package com.wazny.app.presentation.screens.auth
 
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -29,7 +27,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.fragment.app.FragmentActivity
+import androidx.activity.ComponentActivity
 import com.wazny.app.presentation.theme.WaznyColors
 import com.wazny.app.util.BiometricUtils
 
@@ -40,7 +38,7 @@ fun BiometricScreen(onAuthenticated: () -> Unit) {
     LaunchedEffect(Unit) {
         if (BiometricUtils.canAuthenticate(context)) {
             BiometricUtils.authenticate(
-                activity = context as FragmentActivity,
+                activity = context as ComponentActivity,
                 title = "وازني",
                 subtitle = "استخدم بصمتك للدخول",
                 onSuccess = onAuthenticated,
@@ -91,7 +89,7 @@ fun BiometricScreen(onAuthenticated: () -> Unit) {
             Button(
                 onClick = {
                     BiometricUtils.authenticate(
-                        activity = context as FragmentActivity,
+                        activity = context as ComponentActivity,
                         title = "وازني",
                         subtitle = "استخدم بصمتك للدخول",
                         onSuccess = onAuthenticated,

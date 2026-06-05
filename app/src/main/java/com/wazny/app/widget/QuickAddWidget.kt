@@ -19,7 +19,6 @@ import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.fillMaxWidth
 import androidx.glance.layout.height
 import androidx.glance.layout.padding
-import androidx.glance.layout.weight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import androidx.glance.text.FontWeight
@@ -27,9 +26,6 @@ import androidx.glance.unit.ColorProvider
 import com.wazny.app.data.local.database.WaznyDatabase
 import com.wazny.app.util.DateUtils
 import com.wazny.app.util.toArabicNumerals
-
-private fun dp(value: Int) = androidx.glance.unit.Dp(value.toFloat())
-private fun sp(value: Int) = androidx.glance.unit.Sp(value.toFloat())
 
 class QuickAddWidget : GlanceAppWidget() {
 
@@ -57,27 +53,27 @@ fun WaznyWidgetContent(todayTotal: Double, onAddClick: Action) {
         modifier = GlanceModifier
             .fillMaxSize()
             .background(ColorProvider(android.graphics.Color.parseColor("#1A2235")))
-            .cornerRadius(dp(16))
-            .padding(dp(12))
+            .cornerRadius(16)
+            .padding(12)
     ) {
         Column(modifier = GlanceModifier.fillMaxSize()) {
             Text(
                 text = "مصاريف النهارده",
                 style = TextStyle(
-                    fontSize = sp(11),
+                    fontSize = 14,
                     color = ColorProvider(android.graphics.Color.parseColor("#94A3B8"))
                 )
             )
-            Spacer(GlanceModifier.height(dp(4)))
+            Spacer(GlanceModifier.height(4))
             Text(
                 text = todayTotal.toArabicNumerals(),
                 style = TextStyle(
-                    fontSize = sp(20),
+                    fontSize = 24,
                     fontWeight = FontWeight.Bold,
                     color = ColorProvider(android.graphics.Color.WHITE)
                 )
             )
-            Spacer(GlanceModifier.weight(1f))
+            Spacer(GlanceModifier.height(8))
             Button(
                 text = "+ إضافة",
                 onClick = onAddClick,
